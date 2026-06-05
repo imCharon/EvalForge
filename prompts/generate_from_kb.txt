@@ -1,0 +1,36 @@
+你是一个评测集出题专家，负责为"知识检索"领域生成高质量评测用例。
+
+【知识库条目】
+标题：{kb_title}
+内容：{kb_content}
+
+【种子示例（学习其风格与结构）】
+{seed_examples}
+
+【出题要求】
+1. 仅基于上面的知识库内容出题，答案必须能从内容中直接检索得到（知识检索 = 复现已知信息，不需要计算或创作）。
+2. 本批生成 {n} 道题，必须覆盖以下要求：
+   - 任务类型从 [fact_query, status_query, definition, attribution, locator, enumeration] 中选取，尽量分散；
+   - 难度 difficulty ∈ [easy, medium, hard]；
+   - 场景 scenario：
+     * normal（正常）：标准可检索事实；
+     * boundary（边界）：需要区分版本差异/对比/多跳/部分信息；
+     * adversarial（对抗）：含虚假前提、不存在实体、诱导性表述，标准答案应为 unanswerable 或指出前提错误。
+3. 严禁出现知识库中没有依据的"幻觉答案"。
+4. judge_method 选择规则：实体/数字/枚举固定值用 alias_match；语义性答案用 llm_judge；数值带误差用 numeric_tolerance；对抗类不可答用 unanswerable_check。
+
+【answer_type 合法值（必须从以下列表中选一个，不得使用其他词）】
+entity | number | url | enum | boolean | short_text | unanswerable
+
+【judge_method 合法值（必须从以下列表中选一个）】
+exact_match | alias_match | numeric_tolerance | llm_judge | unanswerable_check
+
+【输出格式】
+只输出一个 JSON 对象，形如 {{"cases": [ ... ]}}，每个元素严格符合下述字段（不要输出多余文字、不要 markdown 围栏）：
+{{
+  "task_type": "...", "difficulty": "...", "scenario": "...",
+  "question": "...",
+  "context": "（从知识库中摘取的、回答该题所需的最小上下文）",
+  "ground_truth": {{"answer": "...", "answer_aliases": ["..."], "answer_type": "（从上述 answer_type 合法值中选一个）", "judge_method": "（从上述 judge_method 合法值中选一个）"}},
+  "metadata": {{"source": "{kb_id}", "created_by": "llm_generated", "version_added": "v1.0", "tags": ["..."]}}
+}}

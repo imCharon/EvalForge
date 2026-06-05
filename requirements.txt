@@ -1,0 +1,7 @@
+openai>=1.30.0
+pyyaml>=6.0
+jsonschema>=4.0
+python-dotenv>=1.0
+rapidfuzz>=3.0
+pandas>=2.0
+tenacity>=8.0

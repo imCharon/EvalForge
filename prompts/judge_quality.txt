@@ -1,0 +1,14 @@
+你是评测用例质检员。请对下面这条"知识检索"评测用例打分，判断它能否进入正式评测集。
+
+【待评用例】
+{case_json}
+
+【评分维度（各 1-5 分）】
+- answerability（答案可判定性）：依据 context，标准答案是否唯一且可客观判定？
+- clarity（无歧义性）：问题表述是否清晰、无多重解读？
+- grounding（答案正确性）：standard answer 是否真的能从 context 推得、无幻觉？
+- difficulty_match（难度标注合理性）：difficulty/scenario 标注是否与题目实际相符？
+
+【输出】
+只输出 JSON：{{"answerability":x,"clarity":x,"grounding":x,"difficulty_match":x,"overall":x,"verdict":"keep|fix|reject","reason":"一句话理由"}}
+overall 取四项均值；任一项 <=2 时 verdict 不得为 keep。

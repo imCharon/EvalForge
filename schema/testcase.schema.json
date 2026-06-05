@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EvalForge Knowledge-Retrieval Test Case",
+  "type": "object",
+  "required": ["id", "domain", "task_type", "difficulty", "scenario", "question", "ground_truth", "metadata"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^kr-[0-9]{4,6}$",
+      "description": "Unique id, e.g. kr-0001"
+    },
+    "domain": {
+      "type": "string",
+      "enum": ["knowledge_retrieval"]
+    },
+    "task_type": {
+      "type": "string",
+      "enum": ["fact_query", "status_query", "definition", "attribution", "locator", "enumeration"],
+      "description": "事实查询/状态查询/定义解释/归属查询/地址链接/枚举查询"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": ["easy", "medium", "hard"]
+    },
+    "scenario": {
+      "type": "string",
+      "enum": ["normal", "boundary", "adversarial"],
+      "description": "正常/边界/对抗"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 4
+    },
+    "context": {
+      "type": "string",
+      "description": "可选：提供给被测模型的封闭知识上下文（closed-book 模式时填充）。引用 data/kb/kb.jsonl 中的条目内容。"
+    },
+    "ground_truth": {
+      "type": "object",
+      "required": ["answer", "answer_type", "judge_method"],
+      "properties": {
+        "answer": {
+          "type": "string",
+          "description": "标准答案。answer_type=unanswerable 时填 '无法确定/信息不足'"
+        },
+        "answer_aliases": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "可接受的等价表述/别名"
+        },
+        "answer_type": {
+          "type": "string",
+          "enum": ["entity", "number", "url", "enum", "boolean", "short_text", "unanswerable"]
+        },
+        "judge_method": {
+          "type": "string",
+          "enum": ["exact_match", "alias_match", "numeric_tolerance", "llm_judge", "unanswerable_check"]
+        },
+        "tolerance": {
+          "type": "number",
+          "description": "numeric_tolerance 时的相对容差，如 0.01"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["source", "created_by", "version_added"],
+      "properties": {
+        "source": {"type": "string"},
+        "created_by": {"type": "string", "enum": ["human_seed", "llm_generated", "badcase_injection"]},
+        "version_added": {"type": "string"},
+        "tags": {"type": "array", "items": {"type": "string"}},
+        "quality_score": {"type": "number"},
+        "review_status": {"type": "string", "enum": ["unreviewed", "passed", "fixed", "rejected"]}
+      }
+    }
+  }
+}

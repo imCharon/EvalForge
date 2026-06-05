@@ -1,0 +1,51 @@
+# EvalForge 配置文件
+# 所有脚本统一从此文件读取参数；密钥放在 .env，不要写进这里。
+
+# ---- LLM 提供方（OpenAI 兼容协议，DeepSeek/OpenAI 共用同一套客户端）----
+providers:
+  # 用于"生成器"和"评判器(LLM-as-Judge)"的强模型
+  generator:
+    base_url: https://api.deepseek.com/
+    model: deepseek-v4-pro
+    env_key: DEEPSEEK_API_KEY
+    temperature: 0.8        # 生成需要多样性，温度高一些
+  judge:
+    base_url: https://api.deepseek.com/
+    model: deepseek-v4-pro
+    env_key: DEEPSEEK_API_KEY
+    temperature: 0.0        # 评判要稳定，温度=0
+
+# ---- 被测 Agent（阶段6 实测打分对象，至少 2 个）----
+targets:
+  - name: deepseek-chat
+    base_url: https://api.deepseek.com/
+    model: deepseek-v4-pro
+    env_key: DEEPSEEK_API_KEY
+  - name: gpt-4o-mini
+    base_url: https://api.openai.com/v1
+    model: gpt-4o-mini
+    env_key: OPENAI_API_KEY
+
+# ---- 评测集设计参数 ----
+eval_mode: closed_book        # closed_book(带 context) | open_book(不带 context, 测真实检索)
+target_total: 500             # v1.0 目标条数 >= 500
+distribution:                 # 场景分布（场景覆盖矩阵的目标占比）
+  scenario:
+    normal: 0.6
+    boundary: 0.25
+    adversarial: 0.15
+  difficulty:
+    easy: 0.3
+    medium: 0.45
+    hard: 0.25
+
+# ---- 质检阈值 ----
+quality:
+  min_quality_score: 3.0      # LLM 评判低于此分标记为低质
+  dedup_threshold: 0.85       # 文本相似度 >= 此值判为重复
+  manual_sample_ratio: 0.20   # 人工抽检比例
+
+# ---- 失效检测 ----
+staleness:
+  stale_accuracy: 0.90        # 单条用例在所有目标模型上准确率 > 90% 视为过时
+  degradation_accuracy: 0.90  # 整体所有模型准确率 > 90% 触发整体重构
