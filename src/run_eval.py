@@ -7,6 +7,7 @@
 import argparse
 import json
 import os
+import re
 import pandas as pd
 from rapidfuzz import fuzz
 from src.common.llm_client import get_client, get_target_clients, load_config
@@ -47,13 +48,29 @@ def judge_local(pred, case):
     return None  # llm_judge / unanswerable_check 交给 LLM
 
 
+def _extract_version(eval_path):
+    """从 eval 路径提取版本号，如 eval_v1.0.jsonl → v1.0"""
+    m = re.search(r'eval_(v[\d.]+)\.jsonl', eval_path)
+    return m.group(1) if m else None
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--eval", default="data/eval_sets/eval_v1.0.jsonl")
-    ap.add_argument("--out", default="reports/eval_results.csv")
-    ap.add_argument("--summary", default="reports/eval_summary.csv")
-    ap.add_argument("--badcase", default="reports/badcases.jsonl")
+    ap.add_argument("--out", default=None, help="默认 reports/eval_results_{version}.csv")
+    ap.add_argument("--summary", default=None, help="默认 reports/eval_summary_{version}.csv")
+    ap.add_argument("--badcase", default=None, help="默认 reports/badcases_{version}.jsonl")
     args = ap.parse_args()
+
+    # 自动从 eval 路径提取版本号，输出文件自动带版本前缀
+    version = _extract_version(args.eval)
+    if version:
+        args.out = args.out or f"reports/eval_results_{version}.csv"
+        args.summary = args.summary or f"reports/eval_summary_{version}.csv"
+        args.badcase = args.badcase or f"reports/badcases_{version}.jsonl"
+    else:
+        args.out = args.out or "reports/eval_results.csv"
+        args.summary = args.summary or "reports/eval_summary.csv"
+        args.badcase = args.badcase or "reports/badcases.jsonl"
 
     cfg = load_config()
     eval_mode = cfg["eval_mode"]

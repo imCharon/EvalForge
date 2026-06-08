@@ -17,14 +17,14 @@ providers:
 
 # ---- 被测 Agent（阶段6 实测打分对象，至少 2 个）----
 targets:
-  - name: deepseek-chat
+  - name: deepseek-v4-flash
+    base_url: https://api.deepseek.com/
+    model: deepseek-v4-flash
+    env_key: DEEPSEEK_API_KEY
+  - name: deepseek-v4-pro
     base_url: https://api.deepseek.com/
     model: deepseek-v4-pro
     env_key: DEEPSEEK_API_KEY
-  - name: gpt-4o-mini
-    base_url: https://api.openai.com/v1
-    model: gpt-4o-mini
-    env_key: OPENAI_API_KEY
 
 # ---- 评测集设计参数 ----
 eval_mode: closed_book        # closed_book(带 context) | open_book(不带 context, 测真实检索)

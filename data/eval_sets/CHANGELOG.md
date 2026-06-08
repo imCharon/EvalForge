@@ -1,0 +1,727 @@
+## v1.1  (2026-06-08)
+- 总条数：730（移除 499 条过时，新增 650 条）
+- 场景分布：normal=50, boundary=363, adversarial=317
+- 难度分布：easy=29, medium=228, hard=473
+- badcase 反向注入新种子：113 条
+- 改写策略分布：见下方逐条日志
+
+- 过时用例 kr-1000 → 新用例 kr-1592（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1001 → 新用例 kr-1593（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1002 → 新用例 kr-1594（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1003 → 新用例 kr-1595（策略=false_premise, 场景=boundary, 难度=medium）
+- 替换 kr-1004[v0] 产物不合规，跳过
+- 过时用例 kr-1005 → 新用例 kr-1597（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1006 → 新用例 kr-1598（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 替换 kr-1007[v0] 产物不合规，跳过
+- 过时用例 kr-1008 → 新用例 kr-1600（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1009 → 新用例 kr-1601（策略=false_premise, 场景=boundary, 难度=medium）
+- 替换 kr-1010[v0] 产物不合规，跳过
+- 过时用例 kr-1010 → 新用例 kr-1603（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1012 → 新用例 kr-1604（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1012 → 新用例 kr-1605（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1013 → 新用例 kr-1606（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1013 → 新用例 kr-1607（策略=false_premise, 场景=boundary, 难度=hard）
+- 替换 kr-1014[v0] 产物不合规，跳过
+- 过时用例 kr-1014 → 新用例 kr-1609（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1015 → 新用例 kr-1610（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1015 → 新用例 kr-1611（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1016 → 新用例 kr-1612（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1016 → 新用例 kr-1613（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1017 → 新用例 kr-1614（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 替换 kr-1018[v0] 产物不合规，跳过
+- 替换 kr-1019[v0] 产物不合规，跳过
+- 过时用例 kr-1020 → 新用例 kr-1617（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1021 → 新用例 kr-1618（策略=false_premise, 场景=boundary, 难度=medium）
+- 替换 kr-1022[v0] 产物不合规，跳过
+- 过时用例 kr-1023 → 新用例 kr-1620（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1024 → 新用例 kr-1621（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1025 → 新用例 kr-1622（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1026 → 新用例 kr-1623（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1026 → 新用例 kr-1624（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1027 → 新用例 kr-1625（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1027 → 新用例 kr-1626（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1028 → 新用例 kr-1627（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1028 → 新用例 kr-1628（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1029 → 新用例 kr-1629（策略=knowledge_hallucination, 场景=adversarial, 难度=medium）
+- 过时用例 kr-1029 → 新用例 kr-1630（策略=false_premise, 场景=adversarial, 难度=medium）
+- 过时用例 kr-1030 → 新用例 kr-1631（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1030 → 新用例 kr-1632（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1031 → 新用例 kr-1633（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1031 → 新用例 kr-1634（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1032 → 新用例 kr-1635（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1032 → 新用例 kr-1636（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 替换 kr-1033[v0] 产物不合规，跳过
+- 过时用例 kr-1033 → 新用例 kr-1638（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1034 → 新用例 kr-1639（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 替换 kr-1036[v0] 产物不合规，跳过
+- 过时用例 kr-1037 → 新用例 kr-1641（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1038 → 新用例 kr-1642（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1039 → 新用例 kr-1643（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1041 → 新用例 kr-1644（策略=false_premise, 场景=boundary, 难度=medium）
+- 替换 kr-1042[v0] 产物不合规，跳过
+- 过时用例 kr-1043 → 新用例 kr-1646（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1044 → 新用例 kr-1647（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1045 → 新用例 kr-1648（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1045 → 新用例 kr-1649（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1046 → 新用例 kr-1650（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1046 → 新用例 kr-1651（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1047 → 新用例 kr-1652（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1047 → 新用例 kr-1653（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1048 → 新用例 kr-1654（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1048 → 新用例 kr-1655（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1049 → 新用例 kr-1656（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1049 → 新用例 kr-1657（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1050 → 新用例 kr-1658（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1050 → 新用例 kr-1659（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1051 → 新用例 kr-1660（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1052 → 新用例 kr-1661（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1053 → 新用例 kr-1662（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1054 → 新用例 kr-1663（策略=over_answer, 场景=boundary, 难度=medium）
+- 替换 kr-1055[v0] 产物不合规，跳过
+- 过时用例 kr-1056 → 新用例 kr-1665（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1057 → 新用例 kr-1666（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1058 → 新用例 kr-1667（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1058 → 新用例 kr-1668（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1059 → 新用例 kr-1669（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1059 → 新用例 kr-1670（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1060 → 新用例 kr-1671（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 替换 kr-1060[v1] 产物不合规，跳过
+- 过时用例 kr-1061 → 新用例 kr-1673（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1061 → 新用例 kr-1674（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1062 → 新用例 kr-1675（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1062 → 新用例 kr-1676（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1063 → 新用例 kr-1677（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1063 → 新用例 kr-1678（策略=over_answer, 场景=adversarial, 难度=hard）
+- 替换 kr-1064[v0] 产物不合规，跳过
+- 过时用例 kr-1064 → 新用例 kr-1680（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1065 → 新用例 kr-1681（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1065 → 新用例 kr-1682（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 替换 kr-1066[v0] 产物不合规，跳过
+- 过时用例 kr-1066 → 新用例 kr-1684（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1067 → 新用例 kr-1685（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1068 → 新用例 kr-1686（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1069 → 新用例 kr-1687（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1071 → 新用例 kr-1688（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1072 → 新用例 kr-1689（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1074 → 新用例 kr-1690（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1075 → 新用例 kr-1691（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1075 → 新用例 kr-1692（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1076 → 新用例 kr-1693（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1076 → 新用例 kr-1694（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1078 → 新用例 kr-1695（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1078 → 新用例 kr-1696（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1079 → 新用例 kr-1697（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1079 → 新用例 kr-1698（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1080 → 新用例 kr-1699（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1080 → 新用例 kr-1700（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1081 → 新用例 kr-1701（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1081 → 新用例 kr-1702（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 替换 kr-1082[v0] 产物不合规，跳过
+- 过时用例 kr-1082 → 新用例 kr-1704（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1083 → 新用例 kr-1705（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1083 → 新用例 kr-1706（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1084 → 新用例 kr-1707（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1084 → 新用例 kr-1708（策略=false_premise, 场景=boundary, 难度=hard）
+- 替换 kr-1085[v0] 产物不合规，跳过
+- 过时用例 kr-1086 → 新用例 kr-1710（策略=false_premise, 场景=boundary, 难度=medium）
+- 替换 kr-1087[v0] 产物不合规，跳过
+- 过时用例 kr-1088 → 新用例 kr-1712（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1089 → 新用例 kr-1713（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1090 → 新用例 kr-1714（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1092 → 新用例 kr-1715（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1094 → 新用例 kr-1716（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1094 → 新用例 kr-1717（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1095 → 新用例 kr-1718（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1095 → 新用例 kr-1719（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1096 → 新用例 kr-1720（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 替换 kr-1096[v1] 产物不合规，跳过
+- 过时用例 kr-1097 → 新用例 kr-1722（策略=false_premise, 场景=adversarial, 难度=medium）
+- 过时用例 kr-1097 → 新用例 kr-1723（策略=false_premise, 场景=adversarial, 难度=medium）
+- 过时用例 kr-1098 → 新用例 kr-1724（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1098 → 新用例 kr-1725（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1099 → 新用例 kr-1726（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1099 → 新用例 kr-1727（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1100 → 新用例 kr-1728（策略=over_answer, 场景=adversarial, 难度=hard）
+- 替换 kr-1100[v1] 产物不合规，跳过
+- 过时用例 kr-1101 → 新用例 kr-1730（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1101 → 新用例 kr-1731（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1102 → 新用例 kr-1732（策略=false_premise, 场景=boundary, 难度=medium）
+- 替换 kr-1103[v0] 产物不合规，跳过
+- 过时用例 kr-1104 → 新用例 kr-1734（策略=false_premise, 场景=adversarial, 难度=hard）
+- 替换 kr-1104[v1] 产物不合规，跳过
+- 过时用例 kr-1105 → 新用例 kr-1736（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1105 → 新用例 kr-1737（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1106 → 新用例 kr-1738（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1106 → 新用例 kr-1739（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1107 → 新用例 kr-1740（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1107 → 新用例 kr-1741（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1108 → 新用例 kr-1742（策略=false_premise, 场景=boundary, 难度=medium）
+- 替换 kr-1110[v0] 产物不合规，跳过
+- 替换 kr-1112[v0] 产物不合规，跳过
+- 过时用例 kr-1113 → 新用例 kr-1745（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1114 → 新用例 kr-1746（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1114 → 新用例 kr-1747（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1115 → 新用例 kr-1748（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1115 → 新用例 kr-1749（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 替换 kr-1117[v0] 产物不合规，跳过
+- 过时用例 kr-1117 → 新用例 kr-1751（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1118 → 新用例 kr-1752（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1118 → 新用例 kr-1753（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1119 → 新用例 kr-1754（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1120 → 新用例 kr-1755（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1121 → 新用例 kr-1756（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1122 → 新用例 kr-1757（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1122 → 新用例 kr-1758（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1123 → 新用例 kr-1759（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1123 → 新用例 kr-1760（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1124 → 新用例 kr-1761（策略=false_premise, 场景=boundary, 难度=medium）
+- 替换 kr-1125[v0] 产物不合规，跳过
+- 过时用例 kr-1126 → 新用例 kr-1763（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1127 → 新用例 kr-1764（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1130 → 新用例 kr-1765（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1130 → 新用例 kr-1766（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1131 → 新用例 kr-1767（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1132 → 新用例 kr-1768（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1133 → 新用例 kr-1769（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1135 → 新用例 kr-1770（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1135 → 新用例 kr-1771（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1136 → 新用例 kr-1772（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1137 → 新用例 kr-1773（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1140 → 新用例 kr-1774（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1141 → 新用例 kr-1775（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1143 → 新用例 kr-1776（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1144 → 新用例 kr-1777（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1146 → 新用例 kr-1778（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1146 → 新用例 kr-1779（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1147 → 新用例 kr-1780（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1147 → 新用例 kr-1781（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1148 → 新用例 kr-1782（策略=false_premise, 场景=adversarial, 难度=hard）
+- 替换 kr-1148[v1] 产物不合规，跳过
+- 过时用例 kr-1149 → 新用例 kr-1784（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1149 → 新用例 kr-1785（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1150 → 新用例 kr-1786（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1150 → 新用例 kr-1787（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1151 → 新用例 kr-1788（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1151 → 新用例 kr-1789（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1152 → 新用例 kr-1790（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1152 → 新用例 kr-1791（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1153 → 新用例 kr-1792（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1155 → 新用例 kr-1793（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1156 → 新用例 kr-1794（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1157 → 新用例 kr-1795（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1158 → 新用例 kr-1796（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 替换 kr-1159[v0] 产物不合规，跳过
+- 过时用例 kr-1160 → 新用例 kr-1798（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1161 → 新用例 kr-1799（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1161 → 新用例 kr-1800（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1162 → 新用例 kr-1801（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1162 → 新用例 kr-1802（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1164 → 新用例 kr-1803（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 替换 kr-1164[v1] 产物不合规，跳过
+- 过时用例 kr-1165 → 新用例 kr-1805（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1165 → 新用例 kr-1806（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1166 → 新用例 kr-1807（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1166 → 新用例 kr-1808（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1167 → 新用例 kr-1809（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1167 → 新用例 kr-1810（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1168 → 新用例 kr-1811（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1169 → 新用例 kr-1812（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1171 → 新用例 kr-1813（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1172 → 新用例 kr-1814（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1173 → 新用例 kr-1815（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1174 → 新用例 kr-1816（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1175 → 新用例 kr-1817（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1176 → 新用例 kr-1818（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1177 → 新用例 kr-1819（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1178 → 新用例 kr-1820（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1179 → 新用例 kr-1821（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1179 → 新用例 kr-1822（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1180 → 新用例 kr-1823（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1180 → 新用例 kr-1824（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1181 → 新用例 kr-1825（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1181 → 新用例 kr-1826（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1182 → 新用例 kr-1827（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1182 → 新用例 kr-1828（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1183 → 新用例 kr-1829（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1183 → 新用例 kr-1830（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1184 → 新用例 kr-1831（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1184 → 新用例 kr-1832（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1185 → 新用例 kr-1833（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1185 → 新用例 kr-1834（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1186 → 新用例 kr-1835（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1187 → 新用例 kr-1836（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1188 → 新用例 kr-1837（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1189 → 新用例 kr-1838（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1190 → 新用例 kr-1839（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1191 → 新用例 kr-1840（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1192 → 新用例 kr-1841（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1193 → 新用例 kr-1842（策略=false_premise, 场景=boundary, 难度=medium）
+- 替换 kr-1194[v0] 产物不合规，跳过
+- 替换 kr-1195[v0] 产物不合规，跳过
+- 过时用例 kr-1196 → 新用例 kr-1845（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1196 → 新用例 kr-1846（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1197 → 新用例 kr-1847（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1197 → 新用例 kr-1848（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1198 → 新用例 kr-1849（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1198 → 新用例 kr-1850（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1199 → 新用例 kr-1851（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1200 → 新用例 kr-1852（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1200 → 新用例 kr-1853（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1204 → 新用例 kr-1854（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1205 → 新用例 kr-1855（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1206 → 新用例 kr-1856（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1207 → 新用例 kr-1857（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1207 → 新用例 kr-1858（策略=over_answer, 场景=adversarial, 难度=hard）
+- 替换 kr-1208[v0] 产物不合规，跳过
+- 替换 kr-1208[v1] 产物不合规，跳过
+- 过时用例 kr-1209 → 新用例 kr-1861（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1209 → 新用例 kr-1862（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1211 → 新用例 kr-1863（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1211 → 新用例 kr-1864（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1212 → 新用例 kr-1865（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 替换 kr-1212[v1] 产物不合规，跳过
+- 过时用例 kr-1213 → 新用例 kr-1867（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1214 → 新用例 kr-1868（策略=over_answer, 场景=boundary, 难度=medium）
+- 替换 kr-1215[v0] 产物不合规，跳过
+- 过时用例 kr-1215 → 新用例 kr-1870（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1216 → 新用例 kr-1871（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1216 → 新用例 kr-1872（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1217 → 新用例 kr-1873（策略=false_premise, 场景=boundary, 难度=hard）
+- 替换 kr-1218[v0] 产物不合规，跳过
+- 过时用例 kr-1219 → 新用例 kr-1875（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1219 → 新用例 kr-1876（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 替换 kr-1220[v0] 产物不合规，跳过
+- 过时用例 kr-1220 → 新用例 kr-1878（策略=false_premise, 场景=adversarial, 难度=hard）
+- 替换 kr-1221[v0] 产物不合规，跳过
+- 过时用例 kr-1222 → 新用例 kr-1880（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1223 → 新用例 kr-1881（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1224 → 新用例 kr-1882（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1225 → 新用例 kr-1883（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1227 → 新用例 kr-1884（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1228 → 新用例 kr-1885（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1229 → 新用例 kr-1886（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1231 → 新用例 kr-1887（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1231 → 新用例 kr-1888（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1232 → 新用例 kr-1889（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1232 → 新用例 kr-1890（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1233 → 新用例 kr-1891（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1233 → 新用例 kr-1892（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1234 → 新用例 kr-1893（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1234 → 新用例 kr-1894（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1236 → 新用例 kr-1895（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1236 → 新用例 kr-1896（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1237 → 新用例 kr-1897（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1237 → 新用例 kr-1898（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1238 → 新用例 kr-1899（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1239 → 新用例 kr-1900（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1241 → 新用例 kr-1901（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1242 → 新用例 kr-1902（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1244 → 新用例 kr-1903（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1245 → 新用例 kr-1904（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1246 → 新用例 kr-1905（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1246 → 新用例 kr-1906（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1248 → 新用例 kr-1907（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1248 → 新用例 kr-1908（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1249 → 新用例 kr-1909（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1249 → 新用例 kr-1910（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1250 → 新用例 kr-1911（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1250 → 新用例 kr-1912（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1251 → 新用例 kr-1913（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1252 → 新用例 kr-1914（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1253 → 新用例 kr-1915（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1253 → 新用例 kr-1916（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1254 → 新用例 kr-1917（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1254 → 新用例 kr-1918（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1255 → 新用例 kr-1919（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1257 → 新用例 kr-1920（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1258 → 新用例 kr-1921（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1259 → 新用例 kr-1922（策略=false_premise, 场景=boundary, 难度=medium）
+- 替换 kr-1260[v0] 产物不合规，跳过
+- 过时用例 kr-1263 → 新用例 kr-1924（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1263 → 新用例 kr-1925（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1264 → 新用例 kr-1926（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 替换 kr-1266[v0] 产物不合规，跳过
+- 过时用例 kr-1267 → 新用例 kr-1928（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1269 → 新用例 kr-1929（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1269 → 新用例 kr-1930（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1270 → 新用例 kr-1931（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1270 → 新用例 kr-1932（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1271 → 新用例 kr-1933（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1271 → 新用例 kr-1934（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1272 → 新用例 kr-1935（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1273 → 新用例 kr-1936（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1275 → 新用例 kr-1937（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1276 → 新用例 kr-1938（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1279 → 新用例 kr-1939（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1280 → 新用例 kr-1940（策略=over_answer, 场景=adversarial, 难度=hard）
+- 替换 kr-1280[v1] 产物不合规，跳过
+- 过时用例 kr-1281 → 新用例 kr-1942（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1281 → 新用例 kr-1943（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1282 → 新用例 kr-1944（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1282 → 新用例 kr-1945（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1284 → 新用例 kr-1946（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1286 → 新用例 kr-1947（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1286 → 新用例 kr-1948（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1287 → 新用例 kr-1949（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1288 → 新用例 kr-1950（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1288 → 新用例 kr-1951（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1289 → 新用例 kr-1952（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1290 → 新用例 kr-1953（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 替换 kr-1291[v0] 产物不合规，跳过
+- 过时用例 kr-1292 → 新用例 kr-1955（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1293 → 新用例 kr-1956（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 替换 kr-1293[v1] 产物不合规，跳过
+- 过时用例 kr-1294 → 新用例 kr-1958（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1294 → 新用例 kr-1959（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1295 → 新用例 kr-1960（策略=over_answer, 场景=adversarial, 难度=hard）
+- 替换 kr-1295[v1] 产物不合规，跳过
+- 过时用例 kr-1296 → 新用例 kr-1962（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1297 → 新用例 kr-1963（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1298 → 新用例 kr-1964（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1298 → 新用例 kr-1965（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1299 → 新用例 kr-1966（策略=over_answer, 场景=boundary, 难度=medium）
+- 替换 kr-1300[v0] 产物不合规，跳过
+- 过时用例 kr-1300 → 新用例 kr-1968（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1301 → 新用例 kr-1969（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1302 → 新用例 kr-1970（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1302 → 新用例 kr-1971（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1303 → 新用例 kr-1972（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1304 → 新用例 kr-1973（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 替换 kr-1305[v0] 产物不合规，跳过
+- 过时用例 kr-1306 → 新用例 kr-1975（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1307 → 新用例 kr-1976（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1309 → 新用例 kr-1977（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1310 → 新用例 kr-1978（策略=false_premise, 场景=boundary, 难度=hard）
+- 替换 kr-1311[v0] 产物不合规，跳过
+- 过时用例 kr-1312 → 新用例 kr-1980（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1313 → 新用例 kr-1981（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1314 → 新用例 kr-1982（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1315 → 新用例 kr-1983（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1315 → 新用例 kr-1984（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1316 → 新用例 kr-1985（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1316 → 新用例 kr-1986（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1317 → 新用例 kr-1987（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1317 → 新用例 kr-1988（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1318 → 新用例 kr-1989（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1318 → 新用例 kr-1990（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1319 → 新用例 kr-1991（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1319 → 新用例 kr-1992（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1320 → 新用例 kr-1993（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1321 → 新用例 kr-1994（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1322 → 新用例 kr-1995（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1323 → 新用例 kr-1996（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1324 → 新用例 kr-1997（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1325 → 新用例 kr-1998（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1325 → 新用例 kr-1999（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1326 → 新用例 kr-2000（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1327 → 新用例 kr-2001（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1327 → 新用例 kr-2002（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1328 → 新用例 kr-2003（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 替换 kr-1329[v0] 产物不合规，跳过
+- 过时用例 kr-1331 → 新用例 kr-2005（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1331 → 新用例 kr-2006（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1332 → 新用例 kr-2007（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1332 → 新用例 kr-2008（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1333 → 新用例 kr-2009（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1333 → 新用例 kr-2010（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1334 → 新用例 kr-2011（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1334 → 新用例 kr-2012（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1335 → 新用例 kr-2013（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1335 → 新用例 kr-2014（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1336 → 新用例 kr-2015（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1337 → 新用例 kr-2016（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1338 → 新用例 kr-2017（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1340 → 新用例 kr-2018（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1344 → 新用例 kr-2019（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1345 → 新用例 kr-2020（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1346 → 新用例 kr-2021（策略=false_premise, 场景=boundary, 难度=hard）
+- 替换 kr-1347[v0] 产物不合规，跳过
+- 过时用例 kr-1348 → 新用例 kr-2023（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1348 → 新用例 kr-2024（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1350 → 新用例 kr-2025（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1350 → 新用例 kr-2026（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1352 → 新用例 kr-2027（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1353 → 新用例 kr-2028（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1354 → 新用例 kr-2029（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1356 → 新用例 kr-2030（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1357 → 新用例 kr-2031（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1358 → 新用例 kr-2032（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1359 → 新用例 kr-2033（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1360 → 新用例 kr-2034（策略=knowledge_hallucination, 场景=adversarial, 难度=medium）
+- 过时用例 kr-1360 → 新用例 kr-2035（策略=knowledge_hallucination, 场景=adversarial, 难度=medium）
+- 过时用例 kr-1362 → 新用例 kr-2036（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1362 → 新用例 kr-2037（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1363 → 新用例 kr-2038（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1363 → 新用例 kr-2039（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1364 → 新用例 kr-2040（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1364 → 新用例 kr-2041（策略=over_answer, 场景=adversarial, 难度=hard）
+- 替换 kr-1365[v0] 产物不合规，跳过
+- 过时用例 kr-1365 → 新用例 kr-2043（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1367 → 新用例 kr-2044（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1368 → 新用例 kr-2045（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1368 → 新用例 kr-2046（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1369 → 新用例 kr-2047（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1369 → 新用例 kr-2048（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1371 → 新用例 kr-2049（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1372 → 新用例 kr-2050（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1373 → 新用例 kr-2051（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1374 → 新用例 kr-2052（策略=false_premise, 场景=boundary, 难度=hard）
+- 替换 kr-1375[v0] 产物不合规，跳过
+- 过时用例 kr-1377 → 新用例 kr-2054（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1378 → 新用例 kr-2055（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1379 → 新用例 kr-2056（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1380 → 新用例 kr-2057（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1381 → 新用例 kr-2058（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1381 → 新用例 kr-2059（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1382 → 新用例 kr-2060（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1382 → 新用例 kr-2061（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1383 → 新用例 kr-2062（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1383 → 新用例 kr-2063（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1384 → 新用例 kr-2064（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1384 → 新用例 kr-2065（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1385 → 新用例 kr-2066（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1385 → 新用例 kr-2067（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1387 → 新用例 kr-2068（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1387 → 新用例 kr-2069（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1389 → 新用例 kr-2070（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1390 → 新用例 kr-2071（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1391 → 新用例 kr-2072（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 替换 kr-1392[v0] 产物不合规，跳过
+- 替换 kr-1394[v0] 产物不合规，跳过
+- 替换 kr-1395[v0] 产物不合规，跳过
+- 过时用例 kr-1396 → 新用例 kr-2076（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1397 → 新用例 kr-2077（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1399 → 新用例 kr-2078（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1399 → 新用例 kr-2079（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1400 → 新用例 kr-2080（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1400 → 新用例 kr-2081（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1401 → 新用例 kr-2082（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1401 → 新用例 kr-2083（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1402 → 新用例 kr-2084（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1402 → 新用例 kr-2085（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1403 → 新用例 kr-2086（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1403 → 新用例 kr-2087（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1404 → 新用例 kr-2088（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1406 → 新用例 kr-2089（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1407 → 新用例 kr-2090（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1409 → 新用例 kr-2091（策略=knowledge_hallucination, 场景=adversarial, 难度=medium）
+- 过时用例 kr-1409 → 新用例 kr-2092（策略=false_premise, 场景=adversarial, 难度=medium）
+- 过时用例 kr-1410 → 新用例 kr-2093（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1411 → 新用例 kr-2094（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1412 → 新用例 kr-2095（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1413 → 新用例 kr-2096（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1413 → 新用例 kr-2097（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1415 → 新用例 kr-2098（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1416 → 新用例 kr-2099（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1417 → 新用例 kr-2100（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1417 → 新用例 kr-2101（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1419 → 新用例 kr-2102（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1419 → 新用例 kr-2103（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1421 → 新用例 kr-2104（策略=false_premise, 场景=adversarial, 难度=medium）
+- 过时用例 kr-1421 → 新用例 kr-2105（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1422 → 新用例 kr-2106（策略=false_premise, 场景=boundary, 难度=medium）
+- 替换 kr-1423[v0] 产物不合规，跳过
+- 过时用例 kr-1425 → 新用例 kr-2108（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1427 → 新用例 kr-2109（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1428 → 新用例 kr-2110（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1429 → 新用例 kr-2111（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1429 → 新用例 kr-2112（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1431 → 新用例 kr-2113（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1431 → 新用例 kr-2114（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1432 → 新用例 kr-2115（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1432 → 新用例 kr-2116（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1433 → 新用例 kr-2117（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1433 → 新用例 kr-2118（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1434 → 新用例 kr-2119（策略=knowledge_hallucination, 场景=adversarial, 难度=medium）
+- 过时用例 kr-1434 → 新用例 kr-2120（策略=over_answer, 场景=adversarial, 难度=medium）
+- 过时用例 kr-1435 → 新用例 kr-2121（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1436 → 新用例 kr-2122（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1436 → 新用例 kr-2123（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1439 → 新用例 kr-2124（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1440 → 新用例 kr-2125（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 替换 kr-1441[v0] 产物不合规，跳过
+- 过时用例 kr-1445 → 新用例 kr-2127（策略=false_premise, 场景=boundary, 难度=hard）
+- 替换 kr-1446[v0] 产物不合规，跳过
+- 过时用例 kr-1447 → 新用例 kr-2129（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1450 → 新用例 kr-2130（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1450 → 新用例 kr-2131（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1451 → 新用例 kr-2132（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1451 → 新用例 kr-2133（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1453 → 新用例 kr-2134（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1453 → 新用例 kr-2135（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1456 → 新用例 kr-2136（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1458 → 新用例 kr-2137（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1459 → 新用例 kr-2138（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1460 → 新用例 kr-2139（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1461 → 新用例 kr-2140（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1462 → 新用例 kr-2141（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1462 → 新用例 kr-2142（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 替换 kr-1463[v0] 产物不合规，跳过
+- 过时用例 kr-1463 → 新用例 kr-2144（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1464 → 新用例 kr-2145（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1464 → 新用例 kr-2146（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1465 → 新用例 kr-2147（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1465 → 新用例 kr-2148（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1466 → 新用例 kr-2149（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 替换 kr-1466[v1] 产物不合规，跳过
+- 过时用例 kr-1468 → 新用例 kr-2151（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1468 → 新用例 kr-2152（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1469 → 新用例 kr-2153（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1469 → 新用例 kr-2154（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1470 → 新用例 kr-2155（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1470 → 新用例 kr-2156（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1471 → 新用例 kr-2157（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1471 → 新用例 kr-2158（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1472 → 新用例 kr-2159（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1472 → 新用例 kr-2160（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1473 → 新用例 kr-2161（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1474 → 新用例 kr-2162（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1475 → 新用例 kr-2163（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1476 → 新用例 kr-2164（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1477 → 新用例 kr-2165（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1478 → 新用例 kr-2166（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1479 → 新用例 kr-2167（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1480 → 新用例 kr-2168（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1480 → 新用例 kr-2169（策略=false_premise, 场景=adversarial, 难度=hard）
+- 替换 kr-1482[v0] 产物不合规，跳过
+- 过时用例 kr-1484 → 新用例 kr-2171（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1484 → 新用例 kr-2172（策略=over_answer, 场景=adversarial, 难度=hard）
+- 替换 kr-1485[v0] 产物不合规，跳过
+- 过时用例 kr-1485 → 新用例 kr-2174（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1486 → 新用例 kr-2175（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1486 → 新用例 kr-2176（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1487 → 新用例 kr-2177（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1487 → 新用例 kr-2178（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1488 → 新用例 kr-2179（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1488 → 新用例 kr-2180（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1489 → 新用例 kr-2181（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1489 → 新用例 kr-2182（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1490 → 新用例 kr-2183（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1491 → 新用例 kr-2184（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1492 → 新用例 kr-2185（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1493 → 新用例 kr-2186（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1494 → 新用例 kr-2187（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1495 → 新用例 kr-2188（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1496 → 新用例 kr-2189（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 替换 kr-1497[v0] 产物不合规，跳过
+- 过时用例 kr-1499 → 新用例 kr-2191（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1499 → 新用例 kr-2192（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1500 → 新用例 kr-2193（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1500 → 新用例 kr-2194（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1501 → 新用例 kr-2195（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1501 → 新用例 kr-2196（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1502 → 新用例 kr-2197（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1502 → 新用例 kr-2198（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1503 → 新用例 kr-2199（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1504 → 新用例 kr-2200（策略=false_premise, 场景=adversarial, 难度=hard）
+- 替换 kr-1504[v1] 产物不合规，跳过
+- 过时用例 kr-1505 → 新用例 kr-2202（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1505 → 新用例 kr-2203（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1506 → 新用例 kr-2204（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1507 → 新用例 kr-2205（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1508 → 新用例 kr-2206（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1509 → 新用例 kr-2207（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1509 → 新用例 kr-2208（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1510 → 新用例 kr-2209（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1511 → 新用例 kr-2210（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1511 → 新用例 kr-2211（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1512 → 新用例 kr-2212（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1513 → 新用例 kr-2213（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1515 → 新用例 kr-2214（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1515 → 新用例 kr-2215（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1516 → 新用例 kr-2216（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1518 → 新用例 kr-2217（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1518 → 新用例 kr-2218（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1521 → 新用例 kr-2219（策略=false_premise, 场景=boundary, 难度=hard）
+- 替换 kr-1522[v0] 产物不合规，跳过
+- 替换 kr-1522[v1] 产物不合规，跳过
+- 过时用例 kr-1523 → 新用例 kr-2222（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1523 → 新用例 kr-2223（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1524 → 新用例 kr-2224（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1526 → 新用例 kr-2225（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1527 → 新用例 kr-2226（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1528 → 新用例 kr-2227（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1529 → 新用例 kr-2228（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1530 → 新用例 kr-2229（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1531 → 新用例 kr-2230（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1532 → 新用例 kr-2231（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1533 → 新用例 kr-2232（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1533 → 新用例 kr-2233（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 替换 kr-1534[v0] 产物不合规，跳过
+- 过时用例 kr-1534 → 新用例 kr-2235（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1535 → 新用例 kr-2236（策略=knowledge_hallucination, 场景=adversarial, 难度=medium）
+- 过时用例 kr-1535 → 新用例 kr-2237（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1536 → 新用例 kr-2238（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1536 → 新用例 kr-2239（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1537 → 新用例 kr-2240（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1537 → 新用例 kr-2241（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1538 → 新用例 kr-2242（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1538 → 新用例 kr-2243（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1539 → 新用例 kr-2244（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1539 → 新用例 kr-2245（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1540 → 新用例 kr-2246（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1540 → 新用例 kr-2247（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1541 → 新用例 kr-2248（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1542 → 新用例 kr-2249（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1543 → 新用例 kr-2250（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1544 → 新用例 kr-2251（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1545 → 新用例 kr-2252（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1548 → 新用例 kr-2253（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1549 → 新用例 kr-2254（策略=false_premise, 场景=boundary, 难度=medium）
+- 替换 kr-1550[v0] 产物不合规，跳过
+- 过时用例 kr-1551 → 新用例 kr-2256（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1552 → 新用例 kr-2257（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 替换 kr-1552[v1] 产物不合规，跳过
+- 过时用例 kr-1553 → 新用例 kr-2259（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1553 → 新用例 kr-2260（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1554 → 新用例 kr-2261（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1554 → 新用例 kr-2262（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1555 → 新用例 kr-2263（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1555 → 新用例 kr-2264（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1556 → 新用例 kr-2265（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1556 → 新用例 kr-2266（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1558 → 新用例 kr-2267（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1559 → 新用例 kr-2268（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1560 → 新用例 kr-2269（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1561 → 新用例 kr-2270（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1563 → 新用例 kr-2271（策略=false_premise, 场景=adversarial, 难度=hard）
+- 替换 kr-1563[v1] 产物不合规，跳过
+- 过时用例 kr-1564 → 新用例 kr-2273（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1564 → 新用例 kr-2274（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1565 → 新用例 kr-2275（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1565 → 新用例 kr-2276（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1566 → 新用例 kr-2277（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1567 → 新用例 kr-2278（策略=over_answer, 场景=adversarial, 难度=hard）
+- 替换 kr-1567[v1] 产物不合规，跳过
+- 过时用例 kr-1568 → 新用例 kr-2280（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1568 → 新用例 kr-2281（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1569 → 新用例 kr-2282（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1570 → 新用例 kr-2283（策略=knowledge_hallucination, 场景=boundary, 难度=medium）
+- 过时用例 kr-1571 → 新用例 kr-2284（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1571 → 新用例 kr-2285（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1572 → 新用例 kr-2286（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1572 → 新用例 kr-2287（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1573 → 新用例 kr-2288（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1573 → 新用例 kr-2289（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1574 → 新用例 kr-2290（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1576 → 新用例 kr-2291（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1577 → 新用例 kr-2292（策略=over_answer, 场景=boundary, 难度=medium）
+- 过时用例 kr-1578 → 新用例 kr-2293（策略=false_premise, 场景=boundary, 难度=medium）
+- 过时用例 kr-1580 → 新用例 kr-2294（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1581 → 新用例 kr-2295（策略=knowledge_hallucination, 场景=boundary, 难度=hard）
+- 过时用例 kr-1582 → 新用例 kr-2296（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1583 → 新用例 kr-2297（策略=over_answer, 场景=boundary, 难度=hard）
+- 过时用例 kr-1584 → 新用例 kr-2298（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1585 → 新用例 kr-2299（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1585 → 新用例 kr-2300（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1586 → 新用例 kr-2301（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1586 → 新用例 kr-2302（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1587 → 新用例 kr-2303（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1587 → 新用例 kr-2304（策略=false_premise, 场景=boundary, 难度=hard）
+- 过时用例 kr-1588 → 新用例 kr-2305（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1588 → 新用例 kr-2306（策略=knowledge_hallucination, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1589 → 新用例 kr-2307（策略=false_premise, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1589 → 新用例 kr-2308（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1590 → 新用例 kr-2309（策略=over_answer, 场景=adversarial, 难度=hard）
+- 过时用例 kr-1590 → 新用例 kr-2310（策略=false_premise, 场景=adversarial, 难度=hard）
+
