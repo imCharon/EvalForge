@@ -29,9 +29,9 @@ def main():
     print(f"过时用例（acc>{cfg['stale_accuracy']}）：{len(stale)} 条 -> {args.out}")
     print(f"评测集整体准确率：{overall:.3f}")
     if overall > cfg["degradation_accuracy"]:
-        print(f"⚠️ 整体准确率 > {cfg['degradation_accuracy']}，区分度不足，建议触发整体重构！")
+        print(f"[WARN] 整体准确率 > {cfg['degradation_accuracy']}，区分度不足，建议触发整体重构！")
     else:
-        print("✅ 评测集区分度正常。")
+        print("[OK] 评测集区分度正常。")
 
 
 if __name__ == "__main__":

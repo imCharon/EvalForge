@@ -10,6 +10,7 @@ import argparse
 import json
 import os
 import random
+from collections import Counter
 from datetime import date
 from src.common.llm_client import get_client, load_config
 from src.common.io_utils import read_jsonl, write_jsonl, validate_case
@@ -32,32 +33,53 @@ STRATEGIES = {
     ],
 }
 
-# ── 难度升级方向映射 ───────────────────────────────────────────
 DIFFICULTY_UPGRADE = {"easy": "medium", "medium": "hard", "hard": "hard"}
-
-# ── 场景优先级：normal → boundary → adversarial 逐级提升 ────────
 SCENARIO_UPGRADE = {"normal": ["boundary", "adversarial"],
                      "boundary": ["adversarial"],
                      "adversarial": ["adversarial"]}
 
 
+def classify_error(bc):
+    gt = bc.get("ground_truth", {}).get("answer", "")
+    pred = bc.get("_prediction", "")
+    if "无法" in gt or gt == "unanswerable":
+        if pred and "无法" not in pred and pred != gt:
+            return "false_premise"
+    if gt and gt not in pred and "无法" not in pred:
+        return "knowledge_hallucination"
+    if len(pred) > 200 and ("无法" in gt or "不确定" in gt):
+        return "over_answer"
+    return "knowledge_hallucination"
+
+
+def extract_badcase_examples(badcase_path):
+    if not os.path.exists(badcase_path):
+        return []
+    examples = []
+    for b in read_jsonl(badcase_path):
+        if b.get("scenario") == "adversarial":
+            b["_error_category"] = classify_error(b)
+            examples.append(b)
+    return examples
+
+
+def next_id(existing):
+    nums = [int(c["id"].split("-")[1]) for c in existing]
+    n = (max(nums) + 1) if nums else 1
+    while True:
+        yield f"kr-{n:04d}"; n += 1
+
+
 def pick_strategies(scenario, difficulty):
-    """根据原题场景/难度，自适应选择改写策略分布。
-    normal + easy 的题已被模型吃透 → 优先用 false_premise 或 knowledge_hallucination 制造对抗。
-    boundary 的题 → 优先升级为 adversarial，增加虚假前提维度。
-    """
     if scenario == "normal" and difficulty == "easy":
-        weights = {"false_premise": 0.5, "knowledge_hallucination": 0.3, "over_answer": 0.2}
+        return {"false_premise": 0.5, "knowledge_hallucination": 0.3, "over_answer": 0.2}
     elif scenario == "boundary":
-        weights = {"false_premise": 0.4, "knowledge_hallucination": 0.35, "over_answer": 0.25}
+        return {"false_premise": 0.4, "knowledge_hallucination": 0.35, "over_answer": 0.25}
     else:
-        weights = {"knowledge_hallucination": 0.4, "false_premise": 0.35, "over_answer": 0.25}
-    return weights
+        return {"knowledge_hallucination": 0.4, "false_premise": 0.35, "over_answer": 0.25}
 
 
 def build_harder_prompt(original_case, badcase_examples, strategy, target_scenario, target_difficulty):
-    """构造更有针对性的改写 prompt，嵌入错因策略和真实 badcase 样本。"""
-
     strategy_desc = random.choice(STRATEGIES[strategy])
 
     few_shot_block = ""
@@ -73,7 +95,7 @@ def build_harder_prompt(original_case, badcase_examples, strategy, target_scenar
                 f"——错因：{bc.get('_error_category','未知')}\n"
             )
 
-    prompt = f"""你是评测集构建专家。请将下面这条"知识检索"评测用例改写为**难度更高、区分度更强**的新用例。
+    return f"""你是评测集构建专家。请将下面这条"知识检索"评测用例改写为**难度更高、区分度更强**的新用例。
 
 【原用例】
 {json.dumps(original_case, ensure_ascii=False, indent=2)}
@@ -98,49 +120,6 @@ def build_harder_prompt(original_case, badcase_examples, strategy, target_scenar
   "scenario": "{target_scenario}", "question": "...", "context": "...",
   "ground_truth": {{"answer": "...", "answer_aliases": [...], "answer_type": "...", "judge_method": "..."}}}}
 """
-    return prompt
-
-
-def extract_badcase_examples(badcase_path):
-    """从 badcases 中提取真实模型错误作为 few-shot 样本。
-    只取两个模型都答错或至少一个模型在对抗场景下答错的题目。
-    """
-    if not os.path.exists(badcase_path):
-        return []
-    examples = []
-    for b in read_jsonl(badcase_path):
-        pred = b.get("_prediction", "")
-        gt = b.get("ground_truth", {}).get("answer", "")
-        scenario = b.get("scenario", "")
-        # 优先收集对抗场景下的 badcase
-        if scenario == "adversarial":
-            b["_error_category"] = classify_error(b)
-            examples.append(b)
-        elif pred and gt and gt not in pred and "无法" not in pred:
-            b["_error_category"] = classify_error(b)
-            examples.append(b)
-    return examples
-
-
-def classify_error(bc):
-    """根据 badcase 特征自动归类错因。"""
-    gt = bc.get("ground_truth", {}).get("answer", "")
-    pred = bc.get("_prediction", "")
-    if "无法" in gt or gt == "unanswerable":
-        if pred and "无法" not in pred and pred != gt:
-            return "false_premise"  # 应该拒绝但模型回答了
-    if gt and gt not in pred and "无法" not in pred:
-        return "knowledge_hallucination"
-    if len(pred) > 200 and ("无法" in gt or "不确定" in gt):
-        return "over_answer"
-    return "knowledge_hallucination"
-
-
-def next_id(existing):
-    nums = [int(c["id"].split("-")[1]) for c in existing]
-    n = (max(nums) + 1) if nums else 1
-    while True:
-        yield f"kr-{n:04d}"; n += 1
 
 
 def main():
@@ -150,7 +129,7 @@ def main():
     ap.add_argument("--badcase", default="reports/badcases.jsonl")
     ap.add_argument("--new_version", default="v1.1")
     ap.add_argument("--multiplier", type=int, default=1,
-                    help="每条过时用例生成 N 个变体（对抗/边界题默认×2）")
+                    help="每条过时用例生成 N 个变体（对抗/边界题默认 x2）")
     args = ap.parse_args()
 
     cfg = load_config()
@@ -160,9 +139,9 @@ def main():
     stale_ids = [x.strip() for x in open(args.stale, encoding="utf-8") if x.strip()] \
         if os.path.exists(args.stale) else []
 
-    # 提取真实 badcase 作为 few-shot 样本
     badcase_examples = extract_badcase_examples(args.badcase)
-    print(f"从 badcases 提取 {len(badcase_examples)} 条作为 few-shot 样本")
+    print(f"从 badcase 提取 {len(badcase_examples)} 条 few-shot 样本")
+    print(f"待替换过时用例：{len(stale_ids)} 条")
 
     idgen = next_id(cases)
     replaced, log = [], []
@@ -177,10 +156,8 @@ def main():
         target_difficulty = DIFFICULTY_UPGRADE.get(orig_difficulty, "hard")
         target_scenarios = SCENARIO_UPGRADE.get(orig_scenario, ["adversarial"])
 
-        # 对抗/边界题可生成多个变体（×N，默认 2）
         n_variants = max(args.multiplier, 2) if orig_scenario in ("adversarial", "boundary") \
             else args.multiplier
-
         weights = pick_strategies(orig_scenario, orig_difficulty)
 
         for vi in range(n_variants):
@@ -211,10 +188,9 @@ def main():
                 log.append(f"- 替换 {sid}[v{vi}] 产物不合规，跳过")
                 continue
             replaced.append(new_c)
-            log.append(f"- 过时用例 {sid} → 新用例 {new_c['id']}"
+            log.append(f"- 过时用例 {sid} -> 新用例 {new_c['id']}"
                        f"（策略={strategy}, 场景={target_scenario}, 难度={target_difficulty}）")
 
-        # 无论替换是否成功，都移除原用例
         if sid in by_id:
             del by_id[sid]
 
@@ -236,28 +212,29 @@ def main():
         if injected:
             os.makedirs("data/seeds", exist_ok=True)
             write_jsonl(injected, "data/seeds/seeds_injected.jsonl")
+    err_dist = Counter(s["metadata"]["error_category"] for s in injected)
 
     # 3) 写新版本 + changelog
     final = list(by_id.values()) + replaced
-    out_dir = "data/eval_sets"
-    out_path = f"{out_dir}/eval_{args.new_version}.jsonl"
+    out_path = f"data/eval_sets/eval_{args.new_version}.jsonl"
     write_jsonl(final, out_path)
 
-    # 分布统计
     scenario_dist = {"normal": 0, "boundary": 0, "adversarial": 0}
     diff_dist = {"easy": 0, "medium": 0, "hard": 0}
     for c in final:
-        scenario_dist[c.get("scenario", "normal")] = scenario_dist.get(c.get("scenario", "normal"), 0) + 1
-        diff_dist[c.get("difficulty", "easy")] = diff_dist.get(c.get("difficulty", "easy"), 0) + 1
+        s = c.get("scenario", "normal")
+        d = c.get("difficulty", "easy")
+        scenario_dist[s] = scenario_dist.get(s, 0) + 1
+        diff_dist[d] = diff_dist.get(d, 0) + 1
 
     changelog = [
         f"## {args.new_version}  ({date.today().isoformat()})",
         f"- 总条数：{len(final)}（移除 {len(stale_ids)} 条过时，新增 {len(replaced)} 条）",
-        f"- 场景分布：normal={scenario_dist['normal']}, boundary={scenario_dist['boundary']}, "
-        f"adversarial={scenario_dist['adversarial']}",
-        f"- 难度分布：easy={diff_dist['easy']}, medium={diff_dist['medium']}, hard={diff_dist['hard']}",
-        f"- badcase 反向注入新种子：{len(injected)} 条",
-        f"- 改写策略分布：见下方逐条日志",
+        f"- 场景分布：normal={scenario_dist.get('normal',0)}, boundary={scenario_dist.get('boundary',0)}, "
+        f"adversarial={scenario_dist.get('adversarial',0)}",
+        f"- 难度分布：easy={diff_dist.get('easy',0)}, medium={diff_dist.get('medium',0)}, "
+        f"hard={diff_dist.get('hard',0)}",
+        f"- badcase 反向注入新种子：{len(injected)} 条（错因分布：{dict(err_dist)}）",
         "",
     ] + log
 
@@ -268,6 +245,7 @@ def main():
     print(f"  场景分布：{scenario_dist}")
     print(f"  难度分布：{diff_dist}")
     print(f"替换过时用例 {len(replaced)} 条，注入新种子 {len(injected)} 条")
+    print(f"  种子错因分布：{dict(err_dist)}")
     print("更新日志已追加到 data/eval_sets/CHANGELOG.md")
 
 

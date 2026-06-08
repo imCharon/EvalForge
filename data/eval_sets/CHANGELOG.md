@@ -725,3 +725,7 @@
 - 过时用例 kr-1590 → 新用例 kr-2309（策略=over_answer, 场景=adversarial, 难度=hard）
 - 过时用例 kr-1590 → 新用例 kr-2310（策略=false_premise, 场景=adversarial, 难度=hard）
 
+## v1.1-post seed-injection (2026-06-08)
+- badcase 注入：440 条种子
+- 错因分布：{'knowledge_hallucination': 118, 'false_premise': 316, 'over_answer': 6}
+
